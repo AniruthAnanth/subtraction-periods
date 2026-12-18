@@ -116,7 +116,7 @@ status:
     moves, fixed cardinalities, first disagreement, a finite test and an exact
     power-of-two period for both rules. The Dagstuhl family has 92 moves and
     unbounded maxima divisible by 257. Its sink preperiod is not asserted to
-    be minimal. The note's count of distinct extensions is an informal corollary.
+    be minimal.
     The five-move case, optimal rates and exact nim-value timings are outside
     the claims.
   sorry_count: 0
@@ -132,7 +132,7 @@ automation:
         Web and literature search, C++ and JavaScript for circuit placement
         and testing, Python for finite cover search and independent recurrence
         checks, Lean 4.37.0 with core tactics and kernel reduction, Lake
-        Comparator and leanchecker. LaTeX and ReportLab for the note.
+        Comparator and leanchecker. LaTeX for the paper.
       cost:
         wall_time: "not separately tracked"
         spend_usd: "not tracked"
@@ -187,17 +187,17 @@ alignment:
       module: "Solution"
       status: proved
       note: "Existence, an upper bound on some repeat and necessary divisibility and onset bounds for every repeat."
-    - source: "Section 5, polynomial comparison"
+    - source: "Section 5, extra moves (polynomial comparison)"
       lean: "Subtraction.beyond_polynomial"
       module: "Solution"
       status: proved
       note: "For every natural coefficient, degree and threshold, a larger maximum beats that polynomial scale."
-    - source: "Section 5, more moves"
+    - source: "Section 5, extra moves"
       lean: "Subtraction.extra_moves"
       module: "Solution"
       status: proved
       note: "Exactly 127 residues in the specified disjoint-translate set. Every finite selection from them preserves both outcome sequences."
-    - source: "Section 5, prescribed cardinalities"
+    - source: "Section 5, extra moves (fixed cardinality)"
       lean: "Subtraction.fixed_cardinality"
       module: "Solution"
       status: proved
@@ -207,12 +207,12 @@ alignment:
       module: "Solution"
       status: proved
       note: "Equality below P+74 and opposite outcomes at that exact heap."
-    - source: "Section 5, a sharp scale for testing"
+    - source: "Section 5, Corollary 1 (finite test)"
       lean: "Subtraction.finite_test"
       module: "Solution"
       status: proved
       note: "All games with moves at most m satisfy the 2^m window bound and prefix test."
-    - source: "Dagstuhl problem 1 and Section 5, an exact power"
+    - source: "Dagstuhl problem 1 and Section 5, exact power for Dagstuhl"
       lean: "Subtraction.dagstuhl"
       module: "Solution"
       status: proved
