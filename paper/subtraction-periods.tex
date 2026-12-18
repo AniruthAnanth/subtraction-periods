@@ -1,0 +1,533 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.98in,top=0.96in,bottom=0.93in,headheight=22pt,headsep=15pt,footskip=31pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scale=.93]{sourcesanspro}
+\usepackage{graphicx,booktabs,array,microtype,xcolor,fancyhdr,enumitem}
+\usepackage{titlesec}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{ink}{HTML}{182E42}
+\definecolor{teal}{HTML}{006B61}
+\definecolor{dim}{HTML}{485F72}
+\definecolor{rust}{HTML}{AA4223}
+\hypersetup{pdftitle={Exponential periods and preperiods in subtraction games},
+pdfauthor={Aniruth Ananthanarayanan},pdfsubject={A serial binary counter in an ordinary subtraction game},
+linkcolor=teal,urlcolor=teal,citecolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}COMBINATORIAL GAME THEORY}
+\fancyhead[R]{\small\sffamily\color{dim}Exponential periods in subtraction games}
+\fancyfoot[L]{\small\sffamily\color{dim}Aniruth Ananthanarayanan}
+\fancyfoot[R]{\small\sffamily\color{dim}December 2026 \quad\textbar\quad \textbf{\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height 0.65pt\hfill}}
+\titleformat{\section}{\sffamily\Large\bfseries\color{ink}}{\textcolor{teal}{\thesection}}{.6em}{}
+\titlespacing*{\section}{0pt}{0pt}{8pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 0.7pt minus 0.5pt}
+\setlist{nosep,leftmargin=1.5em}
+\setlist[itemize]{label=\textcolor{teal}{\small$\bullet$}}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\lead}[1]{\textsf{\textbf{\color{teal}#1}}\enspace}
+\newcommand{\lab}[1]{\textsf{\bfseries\color{ink}#1}}
+\newcommand{\capline}[2]{{\small\color{dim}\textsf{\textbf{\color{teal}#1}}\enspace #2\par}}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\chip}{\ensuremath{\{0,\ldots,255\}}}
+\newcommand{\Bool}[1]{[\,#1\,]}
+\newcommand{\AND}{\mathbin{\land}}
+\newcommand{\OR}{\mathbin{\lor}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\RR}{\mathcal{R}}
+\newcommand{\gap}{\vspace{4pt}}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pdfbookmark[1]{Main result}{summary}
+{\sffamily\fontsize{25}{27}\selectfont\bfseries
+Exponential periods and preperiods\\in subtraction games\par}
+\vspace{4pt}
+{\large Aniruth Ananthanarayanan}\hfill{\small\sffamily\color{dim}Research note \quad $\cdot$ \quad MSC 91A46}
+\gap
+
+\lead{Abstract}
+A fixed set of 90 subtractions and one variable move suffice to make the
+win/loss sequence of a single heap count in binary. Its least period grows
+exponentially in the maximum move. Adding just one fixed subtraction
+turns the entire count into a preperiod. The construction answers
+Conjecture~1 of Larsson and Saha~[2], attributed to Flammenkamp.
+A further choice of the maximum $m$ gives least period \emph{exactly}
+$2^{m/257}$ for infinitely many $m$, under both conventions in the 2002
+Dagstuhl question~[1]. The proof uses the ordinary initial conditions and
+is formalized in Lean.
+
+\lead{The game}
+Fix a finite set $S$ of positive integers. Players alternate subtracting a
+member of $S$ from a heap, keeping the heap nonnegative. The player
+unable to move loses. Write $L_S(x)=1$ for a loss at heap size $x$.
+Then, including at $x=0$,
+\begin{equation}
+ L_S(x)=1\quad\Longleftrightarrow\quad
+     L_S(x-s)=0\quad\text{for every }s\in S\text{ with }s\le x .
+ \tag{1}
+\end{equation}
+This determines the sequence uniquely by induction. A repeat $(b,d)$
+means $b\ge0$, $d>0$ and $L_S(x+d)=L_S(x)$ for all $x\ge b$. We call the
+least such $b$ the preperiod and the least such $d$ the period.
+
+\lead{Theorem 1}
+Let $B$ be the set in Section~1. For every integer $n\ge2$, put
+\[
+  c=256n-122,\qquad T=n2^n,\qquad P=256T=(c+122)2^{(c+122)/256}.
+\]
+The following table gives all repeats. In each row they are precisely the
+pairs $(b,d)$ with $b$ at least the displayed preperiod and $d$ a positive
+multiple of the displayed period.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\lab{Moves} & \lab{Count} & \lab{Preperiod} & \lab{Period}\\
+\midrule
+$B\cup\{c\}$ & 91 & $0$ & $256n\,2^n$\\
+$B\cup\{98,c\}$ & 92 & $256n\,2^n+178$ & $256n$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The first heap at which the games disagree is $P+74$. In particular, if
+$n=2$ the maximum move is 390, the first difference is at heap 2122,
+and the second game settles into its 512-periodic tail at heap 2226.
+
+\lead{Why it works}
+A losing position records a Boolean one. By (1), each position computes
+NOR of its legal predecessors. We place a small number of signals inside
+each block of 256 heaps. One block adds a carry to one bit. The long move
+returns the result exactly one word later. Move 98 disables the next
+increment when a carry exits the last bit.
+
+\lead{Scale}
+Each game with maximum move $m$ has at most $2^m$ different windows
+of $m$ successive outcomes. Consequently the exponential order in
+Theorem~1 is the largest possible, up to constants in the exponent.
+In particular the example rules out a polynomial bound even for fixed
+set size. The same construction gives exponential lower bounds for
+Sprague--Grundy periods and preperiods, since their zeros recover the
+losses.
+\vfill
+{\small\color{dim}\textsf{\textbf{Production and review.}} The named human author initiated this project.
+OpenAI Codex (GPT-6) developed the construction, proofs, Lean code, tests and text.
+No independent human review or priority determination is claimed.\par}
+
+\newpage
+\section{Encoding one bit in 256 heaps}
+Here is the entire fixed set $B$. The grouping is for readability.
+\begin{center}
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.04}
+\small
+\begin{tabular}{@{}*{15}{r}@{}}
+\toprule
+2 & 5 & 7 & 8 & 10 & 11 & 12 & 16 & 17 & 19 & 21 & 22 & 27 & 29 & 33 \\
+35 & 38 & 40 & 41 & 42 & 47 & 49 & 52 & 54 & 57 & 58 & 59 & 60 & 61 & 64 \\
+66 & 68 & 71 & 72 & 75 & 76 & 77 & 82 & 85 & 87 & 91 & 94 & 97 & 99 & 100 \\
+101 & 105 & 107 & 109 & 112 & 115 & 117 & 121 & 123 & 125 & 128 & 129 & 133 & 135 & 138 \\
+139 & 141 & 143 & 148 & 149 & 157 & 159 & 169 & 172 & 174 & 179 & 181 & 188 & 190 & 193 \\
+196 & 197 & 198 & 204 & 209 & 215 & 220 & 227 & 229 & 234 & 235 & 239 & 244 & 247 & 250 \\
+\bottomrule
+\end{tabular}
+\end{center}
+All 90 numbers are distinct and positive. They omit 98 and are smaller
+than $c$ even when $n=2$. Let $z=0$ for the running game and $z=1$ when
+98 is included. Write $B_0=B$ and $B_1=B\cup\{98\}$.
+
+\lead{Tiles}
+Write $x=256t+i$, $0\le i<256$. We will describe the set $C_t$ of
+losing offsets at each time $t$. A live tile has five Boolean signals
+$(a,r,p,y,u)$ giving a reset, a request to start a word, a clock pulse,
+an input bit and an incoming carry. Define three further signals
+\[
+ H=\neg y\AND\neg u,\qquad K=y\AND u,\qquad X=y\mathbin{\oplus}u .
+\]
+Thus $K$ is the outgoing carry and $X$ is the sum bit. Only the following
+14 offsets, forming a set $\RR$, can be losing. A live tile contains
+exactly the offsets whose displayed condition is true.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}l*{12}{c}@{}}
+\toprule
+\lab{Offset}& $0,1,4$ & 24 & 32 & 74 & 120 & 146 & 154 & 164 & 177 & 226 & 232 & 242\\
+\lab{Condition}& 1 & $a$ & $\neg r$ & $p$ & $\neg y$ & $\neg p$ & $p$ & $\neg u$ & $y$ & $H$ & $K$ & $X$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+There are eight live tiles. The first column names their Lean constructors.
+In the second and third rows each free bit ranges independently over
+$\{0,1\}$.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}lcccccl@{}}
+\toprule
+\lab{Tile}&$a$&$r$&$p$&$y$&$u$&\lab{Interpretation}\\
+\midrule
+\code{wrap}&1&1&1&0&1&Initialization or restart\\
+\code{head}$(y)$&0&1&1&$y$&1&First bit of a word\\
+\code{body}$(y,u)$&0&0&0&$y$&$u$&Interior bit or fixed tail\\
+\code{halt}&1&1&0&0&1&First overflow with move 98\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For every $t<0$ use one additional tile, \code{blank}, with empty mask.
+It contributes no signals at all, even at positions labeled by negations.
+This convention omits exactly the subtractions that would pass below zero.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{tile.pdf}
+\end{center}
+\capline{Figure 1.}{The reserved positions of \code{body}$(1,1)$, listed in increasing order with
+the intervening heaps omitted. Every unlisted heap in this tile is winning.}
+
+\newpage
+\section{Checking the subtraction rule locally}
+Let $V=C_{t-1}$ be the preceding tile and $O=C_{t-n}$ the delayed tile.
+Subscripts $V,O$ select signals from those tiles. A blank tile has
+$K=p=X=0$. The required local equations for the current live tile are
+\begin{align}
+ a&=\bigl(\Bool{V=\varnothing}\OR K_V\bigr)
+       \AND\bigl(\Bool{O=\varnothing}\OR p_O\bigr), &
+ r&=a\OR p_O, \notag\\
+ p&=r\AND\neg(z\AND K_V), &
+ u&=p\OR K_V,\qquad y=X_O . \tag{2}
+\end{align}
+\lead{Lemma}
+Any stream of live tiles satisfying (2) with blank past gives precisely
+the losses in (1).
+
+\lead{Proof}
+A loss at offset $i$ forbids the offsets it reaches by adding a move.
+Put $C=C_t$, $D=C_{t-n+1}$ and $I=\chip$. With $+$ denoting a sum of
+sets, the forbidden offsets in the current tile are
+\[
+ I\cap\Bigl(\bigl(C\cup(V-256)\bigr)+B_z\ \cup\
+                    (O-122)\ \cup\ (D+134)\Bigr). \tag{3}
+\]
+Indeed $c=256n-122=256(n-1)+134$. Short moves are less than 256. These
+facts account for every source, including $D=V$ when $n=2$.
+
+\lead{Reserved offsets}
+Among the short moves only the following translations connect members
+of $\RR$. A subscript $V$ marks a source in the preceding tile.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rlrl@{}}
+\toprule
+\lab{Move}&\lab{Source to destination}&\lab{Move}&\lab{Source to destination}\\
+\midrule
+8  &$24\to32,\ 146\to154$&57 &$120\to177$\\
+10 &$154\to164,\ 232\to242$&68 &$164\to232$\\
+16 &$226\to242$&72 &$74\to146,\ 154\to226$\\
+38 &$242_V\to24$&98 (if $z=1$) &$232_V\to74$\\
+42 &$32\to74$&112 &$120\to232$\\
+49 &$177\to226$&188 &$232_V\to164$\\
+54 &$226_V\to24$&250 &$232_V\to226$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The long move gives only $146_O\to24$, $154_O\to32$ and $242_O\to120$.
+In particular $(\RR+134)\cap\RR=\varnothing$ in the integers. For each
+destination, take NOR of the listed sources. At 24 this tests that the
+preceding live tile has neither $H$ nor $X$, equivalently that it has $K$,
+or that it is blank. It also excludes a delayed live tile lacking a pulse.
+At 74 the additional edge of length 98 suppresses the pulse on overflow.
+At 242 the two inputs $H,K$ give XOR by NOR. Reading the remaining
+columns gives (2) and the table of Section~1, with no inputs at $0,1,4$.
+
+For clarity, let $w_i$ be the value written at offset $i$ in the current
+tile. The data path, including the fan-out of the carry, is
+\[
+\begin{array}{lll}
+w_{120}=\neg X_O, & w_{177}=\neg w_{120}, &w_{164}=\neg(w_{154}\OR K_V),\\[2pt]
+w_{226}=\neg(w_{177}\OR w_{154}\OR K_V),&
+w_{232}=\neg(w_{120}\OR w_{164}),&
+w_{242}=\neg(w_{232}\OR w_{226}).
+\end{array}
+\]
+The clock signal is inverted twice, at $146$ and $154$,
+so $w_{154}=w_{74}$. Each input within the current tile has a smaller
+offset than its target. Thus the equations above describe legal play
+without any simultaneous choice of outcomes.
+
+\lead{All other offsets}
+To check the larger set of unreserved positions it remains to verify
+that (3) covers them. The next page gives both a short check by offsets
+and the exhaustive calculation used in the formalization.
+
+\newpage
+\section{Coverage and the running counter}
+The following small table can be checked by deleting each translate $i+B$
+for $i\in C$ from $I\setminus\RR$. It lists every offset left over.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.07}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\lab{Current tile}&\lab{Uncovered outside $\RR$ after $C+B$}\\
+\midrule
+\code{wrap}, \code{head}$(0)$, \code{body}$(y,0)$&$\varnothing$\\
+\code{head}$(1)$&$155,\ 167$\\
+\code{body}$(y,1)$&$166$\\
+\code{halt}&$93,\ 114,\ 166,\ 171$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For \code{head}$(1)$, (2) gives $p_O=1$, $V\ne\varnothing$ and $K_V=0$.
+If $X_V=1$, then $242_V$ reaches $155,167$ by moves $169,181$.
+Otherwise $H_V=1$, so $164_V,226_V$ reach them by $247,197$.
+For \code{body}$(y,1)$ and \code{halt}, $p=0$ and $u=1$ imply $K_V=1$.
+Now $232_V$ reaches $166$ by $190$. For \code{halt} it also reaches
+$93,114$ by $117,138$, and $177_V$ reaches $171$ by $250$ since $y_V=1$.
+This completes the proof of the lemma. \hfill$\square$
+
+\lead{Reproducible finite check}
+The Lean proof checks the union directly. Write $W$ for the first
+two contributions in (3), excluding $D$. With masks treated as sets,
+the entire check is the following.
+\begin{quote}
+\small\ttfamily
+for $z$ in $\{0,1\}$ and $V,O$ among the nine tiles and $C$ among the eight live tiles\\
+\hspace*{1.2em}if (2) holds\\
+\hspace*{2.4em}$W\gets I\cap\bigl(((C\cup(V-256))+B_z)\cup(O-122)\bigr)$\\
+\hspace*{2.4em}check $W=I\setminus C$\\
+for all tiles $C,D$ check $C\cap(D+134)=\varnothing$
+\end{quote}
+There are 150 instances satisfying (2) and 81 pairs for the last test.
+Lean reduces the finite identities in the kernel. Only this fixed
+layout needs exhaustive testing. The word length $n$ remains arbitrary.
+
+\lead{How the moves were chosen}
+The three long connections must all have the same displacement. Fixing
+that displacement at $-122$ leaves the other offsets to be chosen so
+that the required short connections introduce no unwanted ones.
+After placing the signals, we took the 13 short moves in the table
+other than 98 and selected 77 more moves from residues outside
+$\RR-\RR$ modulo 256. Each such move can cover gaps without changing
+any signal. Searching for a cover is a finite set cover problem with
+one requirement for every admissible local case and every gap in it.
+The displayed $B$ is a certificate, with no optimality assumption.
+
+\lead{Running mode}
+Write $t=nq+j$ with $0\le j<n$. Let $b_j(q)$ be bit $j$ of $q$, starting
+at the low bit. For $z=0$ use
+\[
+ y=b_j(q),\quad u=\Bool{2^j\mid q+1},\quad
+ p=r=\Bool{j=0},\quad a=\Bool{j=0\text{ and }2^n\mid q}.
+ \tag{4}
+\]
+The tile is \code{wrap} at a reset, \code{head}$(y)$ at other word starts,
+and \code{body}$(y,u)$ elsewhere. When $a=1$ we do have $y=0$.
+Binary addition gives
+\[
+       K=\Bool{2^{j+1}\mid q+1},\qquad X=b_j(q+1).
+\]
+Indeed the low $j$ bits are all one exactly when the increment carries
+into bit $j$. This flips that bit, and the carry continues precisely
+when the old bit was one.
+
+\newpage
+\section{Overflow and exact timing}
+We verify (2) for (4). In the initial word $q=0$, $O$ is blank, supplying
+zero data. At $j=0$ both sources are blank and a reset starts the word.
+At $j>0$ the preceding carry out is zero. For $q>0$ the delayed tile gives
+$X_O=b_j(q)$ and $p_O=\Bool{j=0}$. At $j>0$ the incoming carry is $K_V$.
+At $j=0$ the last bit of the preceding word has
+$K_V=\Bool{2^n\mid q}$, giving precisely the reset in (4). This proves all
+the local equations in running mode.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{counter.pdf}
+\end{center}
+\capline{Figure 2.}{Output words for $n=3$, written with the high bit on the left.
+The game emits bits low first. Pass 8 writes $001$ in both games with different
+clock signals. In later passes the stopped game keeps copying $001$.}
+
+\lead{Stopping mode}
+When $z=1$, (4) still holds for $t<T$. A carry from an interior bit cannot
+suppress a pulse because no pulse was requested there. At $t=T$ the preceding
+word has overflowed. The delayed tile requests a restart and supplies a zero
+bit. Now $K_V=1$ and (2) gives $(a,r,p,y,u)=(1,1,0,0,1)$. This is
+\code{halt}, with $X=1$ and $K=0$.
+
+For $t>T$ use \code{body}$(\Bool{n\mid t},0)$. In the remainder of the
+overflow word the delayed outputs are the higher bits of $2^n$, all
+zero in the range $1\le j<n$. Thereafter the only one in each word
+comes from the preceding low output. No pulse returns and no carry is
+generated. Thus (2) holds throughout.
+
+\lead{Periods}
+A period of any tail of a purely periodic sequence is global. Shift an
+arbitrary comparison forward by a sufficiently large multiple of the
+global period and shift it back. In our tiles the only pair of consecutive
+losses starts at offset zero, and 255 is clear. Consequently every global
+period is a multiple of 256.
+
+In running mode (4) repeats after $T$ tiles. Offset 24 occurs exactly when
+$T\mid t$, so no period other than a multiple of $P$ is possible. In stopping
+mode compare with the sequence made from \code{body}$(\Bool{n\mid t},0)$
+for \emph{all} $t\ge0$. It has period $256n$ and offset 177 forces every
+period to be a multiple of $256n$.
+
+\lead{Two endpoints}
+At $t=T$, \code{wrap} and \code{halt} first differ at offset 74.
+The last difference between \code{halt} and the periodic reference
+\code{body}$(1,0)$ is at 177. Every tail period of the stopped game is a
+period of the reference. If a repeat started by $P+177$, applying its
+positive period at that heap would force agreement there, a contradiction.
+Thus the least starting heap is $P+178$. This proves Theorem~1. \hfill$\square$
+
+\lead{Where the new move first matters}
+At heap $P+74$ the running player loses. Move 98 reaches $P-24$,
+which is offset 232 of the preceding tile. The last carry out of the
+all-ones word is one there. Both games still agree on this smaller heap,
+so the added move wins. Its earlier attempts to suppress a pulse were
+ineffective because no previous word boundary had an incoming overflow.
+
+\newpage
+\section{Consequences}
+\lead{A sharp scale for testing}
+Let the moves be bounded by $m$. Prepend $m$ zero bits to the loss
+indicators. The sequence then evolves by a deterministic update of its
+last $m$ bits. Among the windows starting at $0,\ldots,2^m$ two agree,
+say at $a<b$. All future values match at the same shift. In particular
+the original game has a repeat $(a,b-a)$ with $a+(b-a)\le2^m$.
+
+If two games agree through heap $2^m-1$, they share both windows.
+The common repeat extends the equality forever by induction. Thus the
+first $2^m$ answers determine all answers. Theorem~1 rules out any
+subexponential universal prefix length as a function of the move bound.
+This concerns comparison by prefixes. It gives no time lower bound for
+algorithms using the moves themselves.
+
+\lead{More moves}
+Set
+\[
+ F=\{r\in\chip : ((\RR+r)\bmod 256)\cap\RR=\varnothing\}.
+\]
+Direct enumeration gives $|F|=127$, with $2,17\in F$ and $0\notin F$.
+Every positive subtraction with residue in $F$ preserves all outcomes in
+both games, even when arbitrarily many such moves are added together.
+It cannot connect two losses, and the original moves already witness
+every win. Induction via (1) finishes the argument.
+
+For $k\ge0$ and $n\ge k+2$, add $256i+2$ for $1\le i\le k$.
+These are distinct, exceed every fixed move and lie below $c$. Hence
+exponential periods occur at each fixed cardinality at least 91, and
+exponential preperiods at each fixed cardinality at least 92.
+In particular, no fixed power of $c$ times a constant bounds the periods
+at 91 moves. This contradicts the polynomial bound attributed to Guy
+in~[2, p.~25]. The same conclusion holds for the periods of nim-values
+by the argument below.
+
+One further counting consequence is immediate. For each of $n-2$
+complete interior blocks of moves $256i+r$ with $1\le i\le n-2$ and
+$r\in F$, all 127 choices may be made independently. Thus at least
+$2^{127(n-2)}$ distinct sets at maximum $c$ realize each row of Theorem~1.
+
+\lead{An exact power for Dagstuhl}
+For each integer $h\ge0$, set
+\[
+ j=256h+9,\qquad n=2^j,\qquad e=n+j+8,\qquad m=257e.
+\]
+Then $m>c$ and $m\equiv17\pmod{256}$. Adjoin $m$ to the running game.
+By the preceding argument its period is unchanged, so
+\[
+ \boxed{\quad 256n\,2^n=2^{n+j+8}=2^e=2^{m/257}.\quad}
+\]
+For the alternative rule where reaching or passing zero wins, heap zero
+is terminal and $1,\ldots,m$ are winning. Starting at $m+1$ the ordinary
+outcome sequence begins afresh, since all preceding $m$ loss indicators
+vanish. This proves the same least eventual period under either rule
+in~[1]. The maxima are unbounded and the set size is 92.
+
+\lead{Sprague--Grundy values}
+Write $g(x)$ for the least nonnegative integer absent from the values of
+the legal options. This recursion exists by induction, is at most $|S|$,
+and has $g(x)=0$ exactly at losses. A repeated window gives a repeat
+with $b+d\le (|S|+1)^{\max S}$. Every repeat projects to one for the
+outcomes. Thus every period of the running nim-values is divisible by
+$P$ and the stopped nim-values cannot repeat before $P+178$. These are
+lower bounds. The exact nim-value timings are left open.
+
+\newpage
+\section{Relation to prior work and verification}
+\lead{The question}
+Althöfer and Flammenkamp asked about exponential periods in 2002~[1].
+Larsson and Saha~[2, Conjecture~1] ask for a sequence of finite subtraction
+games whose \emph{outcome} periods grow exponentially in the largest move.
+They discuss Flammenkamp's numerical investigations~[3], including
+five-move examples with a symmetry condition. The conjecture itself
+imposes neither condition. Here $c$ tends to infinity in one residue class,
+$P=(c+122)2^{(c+122)/256}$, and every game starts at heap zero.
+The result leaves the five-move and optimal-exponent questions open.
+
+Miklós and Post~[4] obtain superpolynomial periods with a specially
+chosen initial string. Zhang~[5] considers adjoining a single move to a
+fixed base. The linear predictions for that setting had already been
+refuted. Zhao, Zhang and Shi~[6] give quadratic examples, and Pan~[7]
+gives further quadratic families and Lean checks for the base
+$\{3,6,17\}$. The present construction is independent of that code.
+A search of the literature through December 2026 did not locate an
+earlier proof of the exponential claim. This does not establish priority.
+
+\lead{Checking the proof}
+The accompanying project uses Lean 4.37.0 with no external mathematical
+library. \code{Challenge.lean} states nine results independently of
+\code{Solution.lean}. Their comparison covers the exact timings, exponential
+growth, nim-value bounds, polynomial comparison, optional moves, prescribed
+cardinalities, first difference, finite prefix test and Dagstuhl family.
+The solution uses only \code{propext}, \code{Classical.choice} and
+\code{Quot.sound} beyond the kernel rules.
+
+\code{Counter/Layout.lean} reduces the finite identities via
+\code{decide +kernel}. \code{Counter/Game.lean} relates each shifted bit
+to a legal subtraction and proves uniqueness. The counter recurrence
+and timing arguments hold for unbounded natural numbers. A separate
+Python check implements the moves directly. Its output is unnecessary
+for the proof. The repository README gives the build commands and
+review status.
+
+\lead{Scope of the checks}
+The nine comparisons include the residue count and invariance under
+arbitrary finite additions from those residues. The resulting count of
+distinct games is an informal corollary. Local checks ran on macOS,
+with Comparator's inner Linux sandbox disabled. The independent
+checker runs test the formal proofs. Source alignment and historical
+priority require separate judgment. The project and this note are
+released under the Apache License, Version 2.0.
+
+\gap
+{\sffamily\large\bfseries\color{ink}References\par}
+{\small\setlength{\parskip}{0pt}
+\begin{enumerate}[label={\color{teal}\sffamily[\arabic*]},leftmargin=1.75em,itemsep=4pt]
+\item E.~D. Demaine, R. Fleischer, A.~S. Fraenkel and R.~J. Nowakowski.
+\href{https://erikdemaine.org/papers/DagstuhlGames2002Open/paper.pdf\#page=2}{Open problems at the 2002 Dagstuhl Seminar on Algorithmic Combinatorial Game Theory}.
+\emph{Theoretical Computer Science} 313 (2004), 539--543, problem 1.
+\item U. Larsson and I. Saha. \href{https://library.slmath.org/books/Book71/files/GONC6-02.pdf\#page=2}{A brief conversation about subtraction games}.
+\emph{Games of No Chance 6}, MSRI Publications 71 (2025), 25--42.
+See pp.~25--26, 32 and 34.
+\item A. Flammenkamp. \emph{Lange Perioden in Subtraktions-Spielen}.
+PhD thesis, Universität Bielefeld, 1997. Cited for the experiments as reported in [2].
+\item I. Miklós and L. Post. \href{https://doi.org/10.1007/s00182-024-00911-5}{Superpolynomial period lengths of the winning positions in the subtraction game}.
+\emph{International Journal of Game Theory} 53 (2024), 1275--1313.
+\item S. Zhang. \href{https://doi.org/10.1016/j.tcs.2023.114350}{On the linearity of the periods of subtraction games}.
+\emph{Theoretical Computer Science} 985 (2024), 114350.
+\item R. Zhao, Q. Zhang and Z. Shi. Quadratic periods and preperiods in subtraction games with one varying move. \href{https://arxiv.org/abs/2611.28065v1}{arXiv:2611.28065v1} (2026).
+\item Y. Pan. Quadratic periods after adjoining one move to a fixed subtraction game.
+\href{https://arxiv.org/abs/2611.31336v2}{arXiv:2611.31336v2} (2026), with ancillary Lean files.
+\end{enumerate}}
+\end{document}

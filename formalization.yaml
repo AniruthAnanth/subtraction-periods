@@ -1,0 +1,224 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Exponential periods and preperiods in subtraction games"
+  description: >-
+    In a normal-play subtraction game, players remove an allowed number of
+    counters from one heap. We construct 90 fixed moves for which adjoining
+    the move c = 256n − 122 gives a win/loss sequence of least period
+    P = 256n · 2^n from heap zero for every n ≥ 2. Adding the fixed move 98
+    changes the least preperiod to P + 178 and the least eventual period to
+    256n. The first difference occurs at heap P + 74. This resolves the
+    exponential-period question stated as Conjecture 1 by Larsson and Saha.
+    We prove corresponding lower bounds for Sprague–Grundy sequences, rule
+    out polynomial period bounds at fixed cardinality, and give a general
+    finite prefix test. Moves in 127 residue classes preserve all outcomes.
+    Using one such move, we obtain exactly 2^(m/257) as the least eventual
+    period for unbounded maximum moves m under both play conventions of
+    the Althöfer–Flammenkamp question at Dagstuhl.
+  authors:
+    - "Aniruth Ananthanarayanan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aniruth Ananthanarayanan"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46"]
+
+sources:
+  - title: "Exponential periods and preperiods in subtraction games"
+    authors: ["Aniruth Ananthanarayanan"]
+    type: original-proof
+    location: "Solution.lean and the accompanying paper/subtraction-periods.pdf in this repository"
+    relationship: other
+    license: "Apache-2.0"
+    note: >-
+      This development presents the counter construction and its proofs.
+      The named problems and the finite-window principle predate the project.
+      This origin declaration does not certify bibliographic priority.
+  - title: "Open Problems at the 2002 Dagstuhl Seminar on Algorithmic Combinatorial Game Theory"
+    authors: ["Erik D. Demaine", "Rudolf Fleischer", "Aviezri S. Fraenkel", "Richard J. Nowakowski"]
+    contributors:
+      - name: "Ingo Althöfer"
+        role: "problem-proposer"
+      - name: "Achim Flammenkamp"
+        role: "problem-proposer"
+    type: article
+    id: "https://doi.org/10.1016/j.tcs.2003.09.012"
+    location: "Problem 1, https://erikdemaine.org/papers/DagstuhlGames2002Open/paper.pdf#page=2"
+    relationship: background
+    note: "Question about exponential periods, its two terminal conventions and the finite-window argument."
+    author_endorsement: not-contacted
+  - title: "A brief conversation about subtraction games"
+    authors: ["Urban Larsson", "Indrajit Saha"]
+    contributors:
+      - name: "Achim Flammenkamp"
+        role: "experiments and conjecture attribution in Conjecture 1"
+      - name: "Koki Suetsugu"
+        role: "appendix author"
+    type: "book chapter"
+    id: "https://doi.org/10.1017/9781009565486.003"
+    location: "Games of No Chance 6 (2025), 25–42, especially pp. 25–26, 32 and 34. https://library.slmath.org/books/Book71/files/GONC6-02.pdf"
+    relationship: background
+    note: "Precise target for the exponential-period result and source for the formulation of Guy's polynomial prediction."
+    author_endorsement: not-contacted
+  - title: "Lange Perioden in Subtraktions-Spielen"
+    authors: ["Achim Flammenkamp"]
+    type: "PhD thesis"
+    id: "Universität Bielefeld, 1997, reference 11 in Larsson and Saha"
+    relationship: background
+    note: "Experimental motivation as reported in the survey. No reliance on a theorem from the thesis."
+    author_endorsement: not-contacted
+  - title: "Superpolynomial period lengths of the winning positions in the subtraction game"
+    authors: ["István Miklós", "Logan Post"]
+    type: article
+    id: "https://doi.org/10.1007/s00182-024-00911-5"
+    relationship: background
+    note: "Superpolynomial lower bound for a prescribed initial seed. The present games use the ordinary initial rule."
+    author_endorsement: not-contacted
+  - title: "On the linearity of the periods of subtraction games"
+    authors: ["Shenxing Zhang"]
+    type: article
+    id: "https://doi.org/10.1016/j.tcs.2023.114350"
+    relationship: background
+    note: "Conjectures on the Sprague–Grundy sequence for one variable move over a fixed base."
+    author_endorsement: not-contacted
+  - title: "Quadratic periods and preperiods in subtraction games with one varying move"
+    authors: ["Ruiqi Zhao", "Qi Zhang", "Zhihao Shi"]
+    type: preprint
+    id: "https://arxiv.org/abs/2611.28065v1"
+    relationship: background
+    note: "Quadratic counterexamples to the linearity predictions."
+    author_endorsement: not-contacted
+  - title: "Quadratic periods after adjoining one move to a fixed subtraction game"
+    authors: ["Yuwen Pan"]
+    type: preprint
+    id: "https://arxiv.org/abs/2611.31336v2"
+    relationship: background
+    note: "Other quadratic families and a formally checked fixed base."
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://arxiv.org/abs/2611.31336v2"
+    relationship: independent
+    note: >-
+      Yuwen Pan's ancillary Lean proofs concern quadratic families including the
+      base {3,6,17}. This project uses its own definitions and proofs and imports
+      none of those files.
+
+status:
+  scope: >-
+    The nine comparisons include existence and exact minimal timing of the
+    binary outcomes, exponential growth along one arithmetic progression,
+    lower bounds for nim-values, failure of polynomial period bounds, optional
+    moves, fixed cardinalities, first disagreement, a finite test and an exact
+    power-of-two period for both rules. The Dagstuhl family has 92 moves and
+    unbounded maxima divisible by 257. Its sink preperiod is not asserted to
+    be minimal. The note's count of distinct extensions is an informal corollary.
+    The five-move case, optimal rates and exact nim-value timings are outside
+    the claims.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Web and literature search, C++ and JavaScript for circuit placement
+        and testing, Python for finite cover search and independent recurrence
+        checks, Lean 4.37.0 with core tactics and kernel reduction, Lake
+        Comparator and leanchecker. LaTeX and ReportLab for the note.
+      cost:
+        wall_time: "not separately tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS for search and verification, hosted model inference"
+      prompting_notes: >-
+        The human asked for a consequential open problem, a genuine solution
+        verified in Lean and a submission package. The agent selected the
+        problem and designed, proved, tested and documented the construction.
+  spend_usd: "not tracked"
+  notes: >-
+    Aniruth Ananthanarayanan initiated the project, requested the scope,
+    authorship credit and license, and is the designated human maintainer.
+    The AI agent carried out the literature search, mathematical discovery,
+    programming, Lean formalization, checks and manuscript preparation.
+    No independent human validation is represented here.
+
+fidelity:
+  divergences: >-
+    Conjecture 1 of Larsson and Saha asks for a sequence of finite games.
+    The explicit family proves that statement. The examples do not address
+    the special five-move symmetric experiments or every possible maximum.
+    The Dagstuhl exponent is the specific constant 1/257, with an unbounded
+    sequence of maxima. The ordinary rule forbids overshoots. The separate
+    sink rule treats all nonpositive targets as the same terminal position.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The producing agent audited the recurrence, legal moves, quantifiers,
+    existence, minimality and correspondence with both problem statements.
+    Local checks included the Lean kernel, leanchecker, Comparator in paranoid
+    mode and direct recurrence calculations. Comparator ran on macOS without
+    its inner Linux sandbox. These checks do not certify priority, independent
+    human review or Palomar acceptance.
+
+alignment:
+  namespace: "Subtraction"
+  statements:
+    - source: "Theorem 1"
+      lean: "Subtraction.exact_timings"
+      module: "Solution"
+      status: proved
+      note: "All starting heaps and all positive periods for both move sets, including existence and the maximum-move check."
+    - source: "Larsson and Saha, Conjecture 1, and Theorem 1"
+      lean: "Subtraction.exponential_growth"
+      module: "Solution"
+      status: proved
+      note: "A fixed base works for unbounded maxima c with the integer lower bound 2^(floor(c/256)) on period and on the second preperiod."
+    - source: "Section 5, Sprague–Grundy values"
+      lean: "Subtraction.grundy_bounds"
+      module: "Solution"
+      status: proved
+      note: "Existence, an upper bound on some repeat and necessary divisibility and onset bounds for every repeat."
+    - source: "Section 5, polynomial comparison"
+      lean: "Subtraction.beyond_polynomial"
+      module: "Solution"
+      status: proved
+      note: "For every natural coefficient, degree and threshold, a larger maximum beats that polynomial scale."
+    - source: "Section 5, more moves"
+      lean: "Subtraction.extra_moves"
+      module: "Solution"
+      status: proved
+      note: "Exactly 127 residues in the specified disjoint-translate set. Every finite selection from them preserves both outcome sequences."
+    - source: "Section 5, prescribed cardinalities"
+      lean: "Subtraction.fixed_cardinality"
+      module: "Solution"
+      status: proved
+      note: "The same timings with 91+k and 92+k moves for any k and every n at least k+2."
+    - source: "Theorem 1, first difference"
+      lean: "Subtraction.first_difference"
+      module: "Solution"
+      status: proved
+      note: "Equality below P+74 and opposite outcomes at that exact heap."
+    - source: "Section 5, a sharp scale for testing"
+      lean: "Subtraction.finite_test"
+      module: "Solution"
+      status: proved
+      note: "All games with moves at most m satisfy the 2^m window bound and prefix test."
+    - source: "Dagstuhl problem 1 and Section 5, an exact power"
+      lean: "Subtraction.dagstuhl"
+      module: "Solution"
+      status: proved
+      note: "The same 92 moves give period exactly 2^e with maximum 257e under both conventions, for arbitrarily large e."
+
+acknowledgements: >-
+  Problem sources and related research are listed above. The project uses
+  Lean core and the Lean verification tools. Its submission layout follows
+  the Palomar starter and metadata guidance.

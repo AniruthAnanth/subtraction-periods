@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Subtraction.exact_timings",
+    "Subtraction.exponential_growth",
+    "Subtraction.grundy_bounds",
+    "Subtraction.beyond_polynomial",
+    "Subtraction.extra_moves",
+    "Subtraction.fixed_cardinality",
+    "Subtraction.first_difference",
+    "Subtraction.finite_test",
+    "Subtraction.dagstuhl"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
